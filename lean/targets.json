@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261228-050655-E6AC-UniformAKLTGapAtTheDecoratedGraphDegreeThreshold",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "d30b9350ff43bf6566238305056dc42bed1fa77febc076b35db846f4d86672b4",
+      "source": {
+        "revision": "dcadf5e861a83adca23a80fcb346bf4a140a5fa2",
+        "path": "README.md",
+        "sha256": "8a21e0eae1c88fc7b9dfb4588c2575790c277f4fac953ba38055b48881f77498",
+        "authors": [
+          "Daniil Demin"
+        ],
+        "locator": "Questions left by the bounds, page 29, first question on the decorated gap",
+        "prior_credit": "Demin posed the degree question. Lucia and Young obtained earlier sufficient decoration bounds. Pomata and Jackson studied ordering on trees. Correia described the maximal-spin subspace in symmetric tensors."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 1$, is there a constant $\\delta_n>0$ such that the AKLT Hamiltonian on $G^{(n)}$ has spectral gap at least $\\delta_n$ for every finite simple graph $G$ with at least one edge and maximum degree at most $3^{n+1}$?",
+          "title": "A uniform AKLT gap at the degree threshold for decorated graphs",
+          "value": "An answer would determine whether the lowest excitation can approach the ground energy at the last degree before the known high-girth obstruction."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，是否存在常数 $\\delta_n>0$，使得对任意至少有一条边且最大度至多为 $3^{n+1}$ 的有限简单图 $G$，图 $G^{(n)}$ 上的 AKLT 哈密顿量的谱隙都至少为 $\\delta_n$？",
+          "title": "装饰图达到临界最大度时的 AKLT 一致谱隙",
+          "value": "答案将判定，在已知的大围长反例所需度数的前一档，最低激发能否无限逼近基态能量。"
+        }
+      }
+    }
+  }
 }
