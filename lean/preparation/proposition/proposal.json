@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $n\\ge1$",
+      "id": "decorations",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a uniform gap",
+      "id": "uniform",
+      "lean_fragment": "∃ δ : ℝ, 0 < δ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "arbitrary bases",
+      "id": "base",
+      "lean_fragment": "∀ (m e : ℕ) (a b : Fin e → Fin m), 0 < e →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "arbitrary bases",
+      "id": "simple",
+      "lean_fragment": "(∀ i, a i < b i) → Function.Injective (fun i => (a i, b i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "maximum degree $3^{n+1}$",
+      "id": "cap",
+      "lean_fragment": "∀ v, baseValence a b v ≤ 3 ^ (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "exactly $n$ insertions per edge",
+      "id": "sites",
+      "lean_fragment": "Fin m ⊕ (Fin e × Fin n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "insertions per edge",
+      "id": "bonds",
+      "lean_fragment": "∑ i : Fin e, ∑ j : Fin (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "uniform gap",
+      "id": "projection",
+      "lean_fragment": "topSpinEntry a b (bondLeft a i j) (bondRight b i j) x y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "uniform gap",
+      "id": "positive",
+      "lean_fragment": "0 < E → ψ ≠ 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "uniform gap",
+      "id": "lower",
+      "lean_fragment": "(∀ x, (∑ y, decoratedEntry a b x y * ψ y) = (E : ℂ) * ψ x) → δ ≤ E",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dcadf5e861a83adca23a80fcb346bf4a140a5fa2",
+  "reading": {
+    "en": {
+      "contribution": "Ordering the endpoints counts each edge once. Coordinates in the monomial basis give the entries of each local projector directly from binomial coefficients.",
+      "credit": "Demin posed the question after comparing sufficient decoration bounds with the behavior of highly branching graphs.",
+      "motivation": "Insert one site on every edge of a graph of maximum degree nine. Can making the graph larger drive the first excitation energy to zero? This is the first case in a sequence of degree thresholds.",
+      "statement": "For each integer $n\\ge 1$, is there a constant $\\delta_n>0$ such that the AKLT Hamiltonian on $G^{(n)}$ has spectral gap at least $\\delta_n$ for every finite simple graph $G$ with at least one edge and maximum degree at most $3^{n+1}$?",
+      "title": "A uniform AKLT gap at the degree threshold for decorated graphs"
+    },
+    "zh": {
+      "contribution": "按编号排定端点顺序，让每条边只计一次。选取单项式基后，可以直接用二项式系数写出每个局部投影的矩阵元。",
+      "credit": "Demin 比较了保证谱隙所需的插点数与高分支图的行为，进而提出这个问题。",
+      "motivation": "在最大度为九的图上，给每条边插入一个顶点。把图做大，能让第一激发能趋于零吗？这是一系列度数阈值中的第一个情形。",
+      "statement": "对每个整数 $n\\ge 1$，是否存在常数 $\\delta_n>0$，使得对任意至少有一条边且最大度至多为 $3^{n+1}$ 的有限简单图 $G$，图 $G^{(n)}$ 上的 AKLT 哈密顿量的谱隙都至少为 $\\delta_n$？",
+      "title": "装饰图达到临界最大度时的 AKLT 一致谱隙"
+    }
+  },
+  "repository": "lean4human/L4H-20261228-050655-E6AC-UniformAKLTGapAtTheDecoratedGraphDegreeThreshold",
+  "review_scope": {
+    "boundary_cases": "An isolated vertex contributes one basis label. One original edge and one inserted site give two bonds and spins one half, one and one half in order. The two end bonds are both included. With two insertions there is one interior bond as well.",
+    "correspondence": {
+      "conclusion": "Test the eigenvalue equation coordinate by coordinate on nonzero complex vectors. Each local term is a positive orthogonal projection for the monomial inner product. Their sum thus has only real nonnegative eigenvalues, unchanged by passing to a normalized basis. Bounding each positive eigenvalue below bounds the gap and conversely.",
+      "correspondence": "Vandermonde convolution sums the splitting coefficients for a fixed total label to one. Multiplication after its adjoint is the identity. Its adjoint after multiplication is therefore the orthogonal projector onto the maximal pair spin by the equivariant identification on page 3. It preserves the total label and acts identically at every other site. The coefficient uses output labels because the monomials have reciprocal binomial squared norms. Correia uses unnormalized symmetric sums with the opposite norm convention.",
+      "definitions": "For local degrees r and s use the orthogonal monomials on page 3. The basis label is the exponent of the second variable. Multiplication identifies the spinors and maps each pair to the single monomial of their summed label. Its adjoint splits that label with coefficient equal to the norm squared of the single monomial divided by the product of the two local squared norms. This gives splitCoefficient on the output labels.",
+      "hypotheses": "Relabel vertices and edges independently. Ordering the endpoints and requiring injectivity forbids loops and repeated edges. Original degrees stay fixed and inserted sites have degree two. The left endpoint runs through the first base endpoint and then all insertions in order. The right endpoint runs through the insertions and then the last base endpoint.",
+      "reviewer": "site-review-6aQp3VAtMl1auPB2YPJ2lycbx_JrxrJFMIilHtkG-mo",
+      "scope": "Only the first question in the closing paragraph. No restriction to regular graphs, connected graphs, trees, bipartite graphs, large girth or odd insertion counts. No deformation or extra boundary spin.",
+      "source_statement": "The positive constant may depend only on the fixed insertion count. Arbitrary bases are the finite simple graphs with an edge in Main results. The same bound for graphs attaining the degree cap implies it for every smaller graph by adjoining a disjoint star attaining the cap. Subdivision respects disjoint unions, whose gaps are the minimum of the component gaps by page 2."
+    },
+    "dependencies": "Mathlib supplies finite dependent functions, finite sums, binomial coefficients and complex arithmetic. No claimed spectral bound is an assumption. The comparison with the unpublished companion uses only the description on page 3.",
+    "domains": "All label sets and the tensor product basis are finite. Each splitting denominator is positive because each output label is between zero and the corresponding degree.",
+    "nonvacuity": "A star realizes every degree cap. The product of edge determinants on page 3 is a nonzero zero-energy vector. The vector with every label zero has eigenvalue equal to the positive number of new edges, since every bond fixes it.",
+    "preparer": "site-publication-dcadf5e861a83adca23a80fcb346bf4a140a5fa2",
+    "reviewer": "site-review-6aQp3VAtMl1auPB2YPJ2lycbx_JrxrJFMIilHtkG-mo",
+    "source_sha256": "8a21e0eae1c88fc7b9dfb4588c2575790c277f4fac953ba38055b48881f77498",
+    "target_digest": "d30b9350ff43bf6566238305056dc42bed1fa77febc076b35db846f4d86672b4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniil Demin"
+    ],
+    "locator": "Questions left by the bounds, page 29, first question on the decorated gap",
+    "path": "README.md",
+    "prior_credit": "Demin posed the degree question. Lucia and Young obtained earlier sufficient decoration bounds. Pomata and Jackson studied ordering on trees. Correia described the maximal-spin subspace in symmetric tensors.",
+    "revision": "dcadf5e861a83adca23a80fcb346bf4a140a5fa2",
+    "sha256": "8a21e0eae1c88fc7b9dfb4588c2575790c277f4fac953ba38055b48881f77498"
+  },
+  "source_digest": "8a21e0eae1c88fc7b9dfb4588c2575790c277f4fac953ba38055b48881f77498",
+  "sources": {
+    "README.md": {
+      "sha256": "8a21e0eae1c88fc7b9dfb4588c2575790c277f4fac953ba38055b48881f77498"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Basic\nimport Mathlib.Data.Fintype.Pi\nimport Mathlib.Data.Fintype.Sum\nimport Mathlib.Data.Fintype.Prod\nimport Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\n\nopen scoped Classical\n\nabbrev DecoratedSite (m e n : ℕ) := Fin m ⊕ (Fin e × Fin n)\n\ndef baseValence {m e : ℕ} (a b : Fin e → Fin m) (v : Fin m) : ℕ :=\n  (Finset.univ.filter fun i => a i = v ∨ b i = v).card\n\ndef siteValence {m e n : ℕ} (a b : Fin e → Fin m) : DecoratedSite m e n → ℕ :=\n  Sum.elim (baseValence a b) (fun _ => 2)\n\ndef bondLeft {m e n : ℕ} (a : Fin e → Fin m) (i : Fin e) :\n    Fin (n + 1) → DecoratedSite m e n :=\n  Fin.cases (.inl (a i)) (fun j => .inr (i, j))\n\ndef bondRight {m e n : ℕ} (b : Fin e → Fin m) (i : Fin e) :\n    Fin (n + 1) → DecoratedSite m e n :=\n  Fin.lastCases (.inl (b i)) (fun j => .inr (i, j))\n\nabbrev SpinWord (n : ℕ) {m e : ℕ} (a b : Fin e → Fin m) :=\n  (v : DecoratedSite m e n) → Fin (siteValence a b v + 1)\n\nnoncomputable def splitCoefficient (r s p q : ℕ) : ℂ :=\n  (Nat.choose r p : ℂ) * Nat.choose s q / Nat.choose (r + s) (p + q)\n\nnoncomputable def topSpinEntry {m e n : ℕ} (a b : Fin e → Fin m)\n    (u v : DecoratedSite m e n) (x y : SpinWord n a b) : ℂ :=\n  if (∀ w, w ≠ u → w ≠ v → x w = y w) ∧\n      (x u).val + (x v).val = (y u).val + (y v).val then\n    splitCoefficient (siteValence a b u) (siteValence a b v) (x u).val (x v).val\n  else 0\n\nnoncomputable def decoratedEntry {m e n : ℕ} (a b : Fin e → Fin m)\n    (x y : SpinWord n a b) : ℂ :=\n  ∑ i : Fin e, ∑ j : Fin (n + 1),\n    topSpinEntry a b (bondLeft a i j) (bondRight b i j) x y\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ∃ δ : ℝ, 0 < δ ∧\n    ∀ (m e : ℕ) (a b : Fin e → Fin m), 0 < e →\n      (∀ i, a i < b i) → Function.Injective (fun i => (a i, b i)) →\n      (∀ v, baseValence a b v ≤ 3 ^ (n + 1)) →\n      ∀ (E : ℝ) (ψ : SpinWord n a b → ℂ), 0 < E → ψ ≠ 0 →\n        (∀ x, (∑ y, decoratedEntry a b x y * ψ y) = (E : ℂ) * ψ x) → δ ≤ E\n",
+    "state": "preparing",
+    "target_digest": "d30b9350ff43bf6566238305056dc42bed1fa77febc076b35db846f4d86672b4"
+  },
+  "target_id": "proposition"
+}

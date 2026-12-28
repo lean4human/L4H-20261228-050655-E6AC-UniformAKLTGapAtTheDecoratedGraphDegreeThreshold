@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At insertion count one, each edge has precisely one old-to-new bond and one new-to-old bond.",
+      "clause": "decorations",
+      "conclusion": "Every edge is subdivided with exactly the same prescribed count.",
+      "definitions": "Each original edge has its own ordered new sites and creates one further bond than sites inserted.",
+      "dependencies": "Fin cases and last cases implement the corresponding endpoint order.",
+      "hypotheses": "New sites for different base edges are disjoint by their edge labels.",
+      "nonvacuity": "A single edge produces a path with the required number of inserted sites.",
+      "quantifiers": "The insertion count is any positive natural number and fixed before the graph.",
+      "scope_and_credit": "Definition on page one and the explicit count in the assigned question on page 29.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Changing the number of vertices or components never permits choosing another bound.",
+      "clause": "uniform",
+      "conclusion": "Each admissible base at the fixed count is subject to the same bound.",
+      "definitions": "Gap is the least strictly positive eigenvalue of the full finite Hamiltonian.",
+      "dependencies": "The relevant page-two convention takes the smallest nonzero component gap.",
+      "hypotheses": "The bound may vary with the number of insertions but is independent of graph size.",
+      "nonvacuity": "The family includes a cap-degree star and disjoint unions with at least one edge.",
+      "quantifiers": "The positive real lower bound is chosen after the insertion count and before all graphs.",
+      "scope_and_credit": "This is the first source uniform-gap question, not the upper-bound girth question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Isolated vertices have spin zero and leave the active spectrum unchanged.",
+      "clause": "base",
+      "conclusion": "Arbitrary bases include disconnected graphs, without regularity, girth or bipartiteness restrictions.",
+      "definitions": "Finite labeling changes neither site tensor dimensions nor the eigenvalue set.",
+      "dependencies": "The paper states its finite simple graph domain and the disjoint union convention.",
+      "hypotheses": "The edge condition excludes an isolated-only graph with no positive eigenvalue.",
+      "nonvacuity": "A finite single edge and finite stars are admissible examples.",
+      "quantifiers": "All finite natural vertex and edge counts, with at least one edge, are quantified.",
+      "scope_and_credit": "Pages one and two provide the domain used in the closing question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Edges that share one endpoint remain allowed, with only identical pairs excluded.",
+      "clause": "simple",
+      "conclusion": "Every finite simple base has such an indexed representation.",
+      "definitions": "Each unordered edge is uniquely stored with its smaller endpoint first.",
+      "dependencies": "Fin index types supply decidable edge and vertex labels.",
+      "hypotheses": "Strict inequality excludes loops and injectivity excludes repeated edges.",
+      "nonvacuity": "One can enumerate distinct endpoint pairs of a finite simple graph.",
+      "quantifiers": "The ordering and injectivity conditions are checked for all original edge labels.",
+      "scope_and_credit": "Matches the graph convention in the definition of the Hamiltonian.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With one insertion the cap is nine. The high-girth upper theorem starts at degree ten in that case.",
+      "clause": "cap",
+      "conclusion": "The threshold itself is included. Adjoining a disjoint cap-degree star treats every lower degree.",
+      "definitions": "Base valence counts each indexed incident edge once.",
+      "dependencies": "The disjoint-union gap convention justifies the equivalence between exact and bounded cap.",
+      "hypotheses": "The upper bound is three to the power of the insertion count plus one in the exponent.",
+      "nonvacuity": "A star attains the cap for every permitted count.",
+      "quantifiers": "The cap is imposed on each base vertex at the one fixed insertion count.",
+      "scope_and_credit": "Page 29 gives the cap and the source Theorem 2 starts one degree above.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Old isolated sites have one coordinate and inserted sites have three.",
+      "clause": "sites",
+      "conclusion": "The dependent product enumerates all tensor product basis vectors.",
+      "definitions": "A site of degree r uses a local coordinate with r plus one options.",
+      "dependencies": "The exact old and inserted degrees reduce directly in Lean.",
+      "hypotheses": "Spin is half the degree in the decorated graph, with unchanged old degree and new degree two.",
+      "nonvacuity": "A graph with an edge always has nontrivial local spin spaces.",
+      "quantifiers": "Every original and every inserted vertex contributes one spin space.",
+      "scope_and_credit": "Matches the degree-matched spin convention on printed page one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean proves the two endpoints of every bond are distinct for positive insertion.",
+      "clause": "bonds",
+      "conclusion": "Common end vertices are allowed and each path bond contributes with coefficient one.",
+      "definitions": "Finite cases enumerate the consecutive pairs along the decorated path.",
+      "dependencies": "The edge label distinguishes the new sites belonging to different original edges.",
+      "hypotheses": "The untouched coordinates are identical on both sides of every matrix entry of a local term.",
+      "nonvacuity": "For a single original edge there are exactly one more bond than inserted sites.",
+      "quantifiers": "Every edge label and every subdivision bond position are summed.",
+      "scope_and_credit": "Matches the unordered-edge sum convention on page one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The extreme total label zero has one admissible split of weight one.",
+      "clause": "projection",
+      "conclusion": "Lean checks Vandermonde normalization, two-site idempotence and symmetry for the correct weighted form.",
+      "definitions": "At a fixed total label it splits the output weight by the product of local binomials divided by the combined binomial.",
+      "dependencies": "The reciprocal binomial squared norm from page three explains the output-indexed coefficient.",
+      "hypotheses": "The degree bounds make the denominator nonzero and the outside sites act as identity.",
+      "nonvacuity": "The coefficient is positive on each admissible split and normalizes to one per total label.",
+      "quantifiers": "For every bond and each pair of global basis indices, the prescribed projector entry is used.",
+      "scope_and_credit": "The paper uses binary forms and its cited Dicke convention uses unnormalized symmetric tensors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero eigenpairs are omitted, which is essential for degree-matched frustration-free states.",
+      "clause": "positive",
+      "conclusion": "Only the positive spectrum contributes to the gap above the whole ground space.",
+      "definitions": "The coordinate sums are the matrix action in the monomial basis.",
+      "dependencies": "The checked weighted symmetry is compatible with changes to normalized tensor coordinates.",
+      "hypotheses": "The sum is positive in the weighted inner product and its ground space is at zero by the source construction.",
+      "nonvacuity": "A nonzero bond term has positive trace, so an admissible graph has positive spectrum.",
+      "quantifiers": "All real positive eigenvalues and all nonzero complex eigenvectors satisfying the exact equations are quantified.",
+      "scope_and_credit": "Matches the gap definition and ground-space convention on pages one to three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound includes equality at the base degree cap and permits equality at the gap.",
+      "clause": "lower",
+      "conclusion": "The eigenvalue-by-eigenvalue form is equivalent to the graph spectral gap bound.",
+      "definitions": "The scalar is a lower bound for the infimum of all graph gaps in the family.",
+      "dependencies": "Finite-dimensional spectral decomposition supports the characterization by eigenpairs.",
+      "hypotheses": "Both the proposed uniform lower bound and the tested energies are required to be strictly positive.",
+      "nonvacuity": "Subcubic examples lie inside the domain but the cap family is strictly larger.",
+      "quantifiers": "For a fixed insertion count, every graph and positive eigenvalue obeys the same inequality.",
+      "scope_and_credit": "The source leaves this quantitative uniform bound open for arbitrary bases.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a7a6290a52b5bad9f2c63749e566cb6cdd49f52ded665256fa580f86e2e3153e",
+  "repository": "lean4human/L4H-20261228-050655-E6AC-UniformAKLTGapAtTheDecoratedGraphDegreeThreshold",
+  "reviewer_operation": "site-review-6aQp3VAtMl1auPB2YPJ2lycbx_JrxrJFMIilHtkG-mo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The leaf is the first question under Questions left by the bounds. Positivity of the decoration, every finite simple base with an edge, exactly that many insertions and the full stated maximum-degree cap are all present. Allowing smaller maximum degree is equivalent to demanding exactly the cap: adjoin a separate star of the cap degree, decorate it the same way, and apply the source disjoint-union gap convention. The total Hamiltonian uses the monomial basis from page three. Site degrees set the local tensor dimensions. Its projectors are positive and the common kernel is nonempty by the source determinant construction. Bounds on every strictly positive eigenvalue therefore express the same spectral gap. The other two questions on page 29 concern different subjects and lie outside the assigned leaf.",
+  "source_digest": "8a21e0eae1c88fc7b9dfb4588c2575790c277f4fac953ba38055b48881f77498",
+  "target_id": "proposition"
+}
